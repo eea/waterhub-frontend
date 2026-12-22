@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-11-24T10:26:15.337Z\n"
+"POT-Creation-Date: 2026-12-22T09:29:31.022Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -74,11 +74,6 @@ msgstr ""
 msgid "loading"
 msgstr ""
 
-#. Default: "{count} news and events"
-#: components/NewsEventsListing/NewsEventsListingBody
-msgid "{count} news and events"
-msgstr ""
-
 #. Default: "{count, plural, one {# event} other {# events}}"
 #: components/NewsEventsListing/NewsEventsListingBody
 msgid "{count, plural, one {# event} other {# events}}"
@@ -87,4 +82,9 @@ msgstr ""
 #. Default: "{count, plural, one {# news item} other {# news items}}"
 #: components/NewsEventsListing/NewsEventsListingBody
 msgid "{count, plural, one {# news item} other {# news items}}"
+msgstr ""
+
+#. Default: "{count} news and events"
+#: components/NewsEventsListing/NewsEventsListingBody
+msgid "{count} news and events"
 msgstr ""
