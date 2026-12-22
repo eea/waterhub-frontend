@@ -7,6 +7,7 @@ import { withBlockExtensions } from '@plone/volto/helpers/Extensions';
 import { usePagination } from '@plone/volto/helpers/Utils/usePagination';
 
 import NewsEventsListingBody from './NewsEventsListingBody';
+import { FILTERS, getNewsEventsQuerystring } from './newsEventsQuerystring';
 import './news-events-listing.less';
 
 export const NEWS_EVENTS_VARIATION = 'newsEventsGallery';
@@ -29,32 +30,6 @@ const messages = defineMessages({
     defaultMessage: 'News and events filters',
   },
 });
-
-const FILTERS = [
-  { id: 'all', message: messages.all, portalType: null },
-  { id: 'news', message: messages.news, portalType: 'News Item' },
-  { id: 'events', message: messages.events, portalType: 'Event' },
-];
-
-const PORTAL_TYPE_OPERATION = 'plone.app.querystring.operation.selection.any';
-
-export function getNewsEventsQuerystring(querystring = {}, filterId = 'all') {
-  const filter = FILTERS.find(({ id }) => id === filterId) || FILTERS[0];
-
-  if (!filter.portalType) return querystring;
-
-  return {
-    ...querystring,
-    query: [
-      ...(querystring.query || []).filter(({ i }) => i !== 'portal_type'),
-      {
-        i: 'portal_type',
-        o: PORTAL_TYPE_OPERATION,
-        v: [filter.portalType],
-      },
-    ],
-  };
-}
 
 const getFilteredListingId = (id, filter) => `${id}-${filter}`;
 
@@ -82,8 +57,8 @@ const Filter = ({ listingId, activeFilter, onChange }) => {
 
   return (
     <div className="news-events-listing-filter" role="group" aria-label={intl.formatMessage(messages.filterLabel)}>
-      {FILTERS.map(({ id, message }) => (
-        <FilterButton key={id} listingId={getFilteredListingId(listingId, id)} active={activeFilter === id} label={intl.formatMessage(message)} onChange={() => onChange(id)} />
+      {FILTERS.map(({ id }) => (
+        <FilterButton key={id} listingId={getFilteredListingId(listingId, id)} active={activeFilter === id} label={intl.formatMessage(messages[id])} onChange={() => onChange(id)} />
       ))}
     </div>
   );

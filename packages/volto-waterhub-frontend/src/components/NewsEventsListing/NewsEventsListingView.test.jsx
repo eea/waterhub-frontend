@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getNewsEventsQuerystring } from './NewsEventsListingView';
+import { getNewsEventsQuerystring } from './newsEventsQuerystring';
 
 const querystring = {
   b_size: 9,
