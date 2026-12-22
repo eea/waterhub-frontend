@@ -77,11 +77,6 @@ msgstr ""
 msgid "loading"
 msgstr ""
 
-#. Default: "{count} news and events"
-#: components/NewsEventsListing/NewsEventsListingBody
-msgid "{count} news and events"
-msgstr ""
-
 #. Default: "{count, plural, one {# event} other {# events}}"
 #: components/NewsEventsListing/NewsEventsListingBody
 msgid "{count, plural, one {# event} other {# events}}"
@@ -90,4 +85,9 @@ msgstr ""
 #. Default: "{count, plural, one {# news item} other {# news items}}"
 #: components/NewsEventsListing/NewsEventsListingBody
 msgid "{count, plural, one {# news item} other {# news items}}"
+msgstr ""
+
+#. Default: "{count} news and events"
+#: components/NewsEventsListing/NewsEventsListingBody
+msgid "{count} news and events"
 msgstr ""
