@@ -12,6 +12,8 @@ import { withUnknownVariationFallback } from '@eeacms/volto-listing-block/blocks
 
 import NewsEventsCard, { cardTypeMessage } from '../components/NewsEventsListing/NewsEventsCard';
 import NewsEventsListingView, { NEWS_EVENTS_VARIATION } from '../components/NewsEventsListing/NewsEventsListingView';
+import ExternalURLWidget from '../components/ExternalNews/ExternalURLWidget';
+import WaterHubNewsItemView from '../components/ExternalNews/NewsItemView';
 import copernicusEuLogo from '@eeacms/volto-waterhub-frontend/static/logo/copernicus-eu-logo.svg';
 
 const NEWS_EVENTS_CARD_TYPE = 'newsEventsCard';
@@ -60,6 +62,9 @@ export type WaterHubSettings = {
 };
 
 export default function install(config: ConfigType) {
+  config.widgets.id.external_url = ExternalURLWidget;
+  config.views.contentTypesViews['News Item'] = WaterHubNewsItemView;
+
   // volto-subblocks (used by volto-form-block) still expects the react-dnd v5
   // lazy libraries that Volto no longer registers.
   config.settings.loadables = {
